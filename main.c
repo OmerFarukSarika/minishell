@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/07/02 18:16:36 by agungor          ###   ########.fr       */
+/*   Updated: 2024/07/31 23:04:16 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,41 +14,37 @@
 #include <fcntl.h>
 #include <signal.h>
 
-void load_history() {
-    char* home = getenv("HOME");
-    if (!home) return;
-    char history_path[1024];
-    snprintf(history_path, sizeof(history_path), "%s/%s", home, HISTORY_FILE);
-    read_history(history_path);
-}
-
-void save_history() {
-    char* home = getenv("HOME");
-    if (!home) return;
-    char history_path[1024];
-    snprintf(history_path, sizeof(history_path), "%s/%s", home, HISTORY_FILE);
-    write_history(history_path);
-}
-
-/* int get_history(t_minishell *mini, int fd)
+void	load_history(void)
 {
-	fd = open(".commands.txt", O_WRONLY | O_APPEND, 0644);
-	if (fd == -1)
-		return (write(1, "dosya acılamadı\n", 18)); //! free ye gidecek
-	write(fd, mini->line, ft_strlen(mini->line));
-	write(fd, "\n", 1);
-	close(fd);
-	return (0);
-} */
+	char	*home;
+	char	history_path[1024];
 
-//!unutma
+	home = getenv("HOME");
+	if (!home)
+		return ;
+	snprintf(history_path, sizeof(history_path), "%s/%s", home, HISTORY_FILE);
+	read_history(history_path);
+}
+
+void	save_history(void)
+{
+	char	*home;
+	char	history_path[1024];
+
+	home = getenv("HOME");
+	if (!home)
+		return ;
+	snprintf(history_path, sizeof(history_path), "%s/%s", home, HISTORY_FILE);
+	write_history(history_path);
+}
+
 void	ponzi_function(t_minishell *mini)
 {
-	t_env *temp;
-	
+	t_env	*temp;
+
 	temp = NULL;
 	if (mini->line[0] == 'e' && mini->line[1] == 'n' && mini->line[2] == 'v')
-	{	
+	{
 		temp = mini->first_env;
 		while (temp->next)
 		{
@@ -57,12 +53,16 @@ void	ponzi_function(t_minishell *mini)
 		}
 		printf("%s=%s\n", temp->name, temp->name);
 	}
+	if (mini->line[0] == 'p' && mini->line[1] == 'i' && mini->line[2] == 'd')
+	{
+		printf("PID: %d\n", mini->pid);
+	}
 }
 
 int	main(int ac, char **av, char **env)
 {
+	t_token		*temp;
 	t_minishell	*mini;
-	t_cmd		*temp;
 
 	(void)av;
 	if (ac != 1)
@@ -70,34 +70,90 @@ int	main(int ac, char **av, char **env)
 	mini = s_malloc(NULL, 1, sizeof(t_minishell));
 	env_list(env, mini);
 	load_history();
+	mini->status = 0;
 	while (1)
 	{
 		mini->line = readline(MY_MINI_NAME);
-		ponzi_function(mini);
+		line_add(mini);
+		//!ponzi_function(mini);
 		if (mini->line && *(mini->line))
 		{
-        	add_history(mini->line);
-        	save_history();  // Her giriş sonrası geçmişi kaydet
-    	}
-		general_check(mini);
-		lexer(mini);
-		temp = mini->first_cmd;
-		printf("\n\n\n*******YENİ*******\n\n\n");
-		while (temp)
+			add_history(mini->line);
+			save_history();
+	 	}
+		if ((!mini->line || !mini->line[0]))
 		{
-			printf("str = %s\n", temp->str);
-			temp = temp->next;
+			general_free(mini, PROGRAM_FREE, 0);
+			printf("arif");
+			exit(0);
 		}
-		general_free(mini, LINE_FREE);
+		else
+		{
+			if (general_check(mini))
+				continue;
+			lexer(mini);
+			expander(mini);
+				temp = mini->first_cmd;
+			write(1, "\n\n\n*******BEFORE*******\n\n\n", 26);
+			while (temp)
+			{
+				printf("str 		= %s\n", temp->str);
+				printf("type		= %u\n", temp->type);
+				printf("status		= %u\n", temp->status);
+				printf("fd_input	= %u\n", temp->fd[0]);
+				printf("fd_output	= %u\n", temp->fd[1]);
+				printf("\n");
+				temp = temp->next;
+			}
+			edit_list(mini);
+			if (parser(mini))
+				continue;
+			executor(mini);
+	/*
+	! cat1 | cat2 | dört beş kere gir sonra echo arif ---> Segmentation fault: 11 ilerde sorun çıkarabilir.
+	if (mini->first_pipe)
+	{
+		temp = mini->first_pipe;
+		write(1, "mini->first_pipe dolu\n", 23);
+	}
+	else
+		write(1, "mini->first_pipe boş\n", 23);
+			write(1, "\n\n\n*******PIPE!*******\n\n\n", 26);
+			while (temp)
+			{
+				printf("str 		= %s\n", temp->str);
+				printf("fd_input	= %u\n", temp->fd_input);
+				printf("fd_output	= %u\n", temp->fd_output);
+				printf("\n");
+				temp = temp->pipe_next;
+			}
+	if (mini->first_cmd)
+		temp = mini->first_command;
+			write(1, "\n\n\n*******CMD*******\n\n\n", 24);
+			while (temp)
+			{
+				printf("str 		= %s\n", temp->str);
+				printf("fd_input	= %u\n", temp->fd_input);
+				printf("fd_output	= %u\n", temp->fd_output);
+				printf("\n");
+				temp = temp->cmd_next;
+			}
+			*/
+			temp = mini->first_cmd;
+			write(1, "\n\n\n*******AFTER*******\n\n\n", 26);
+			while (temp)
+			{
+				printf("str 		= %s\n", temp->str);
+				printf("type		= %u\n", temp->type);
+				printf("status		= %u\n", temp->status);
+				printf("fd_input	= %u\n", temp->fd[0]);
+				printf("fd_output	= %u\n", temp->fd[1]);
+				printf("\n");
+				temp = temp->next;
+			}
+			write(1, "NEREDE\n", 8);
+		}
+		general_free(mini, LINE_FREE, 0);
 		add_history(mini->line);
 	}
-/* 
-	! ONERI
-	char	**arg;
-	// cat -e src
-	arg = mmalloc (sizeof(char *) * 4);
-	arg[0] = "cat";
-	arg[1] = NULL;
-	PATH = "/bin/ls" 
-	execve(PATH, arg, NULL); */
 }

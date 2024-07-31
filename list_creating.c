@@ -6,13 +6,13 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/20 20:03:56 by agungor           #+#    #+#             */
-/*   Updated: 2024/07/02 18:18:45 by agungor          ###   ########.fr       */
+/*   Updated: 2024/07/29 15:12:20 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void	string_selection(t_minishell *mini, t_cmd *new)
+static void	string_selection(t_minishell *mini, t_token *new)
 {
 	int	i;
 	int	j;
@@ -24,28 +24,27 @@ static void	string_selection(t_minishell *mini, t_cmd *new)
 		new->str[++j] = mini->line[i];
 	new->str[++j] = '\0';
 }
-/*
-! printf(" start = %d\n end = %d\n", mini->start, mini->end);
- 
-*/
 
-
-void	cmd_add(t_minishell *mini, t_token status, t_token type)
+void	cmd_add(t_minishell *mini, t_status status, t_token_type type)
 {
-	t_cmd	*new;
+	t_token	*new;
 
-	printf("cmd addtek ----> start = %d   end = %d\n", mini->start, mini->end);
-	new = s_malloc(mini, 1, sizeof(t_cmd));
+	new = s_malloc(mini, 1, sizeof(t_token));
 	string_selection(mini, new);
 	new->status = status;
 	new->type = type;
 	new->next = NULL;
 	if (!mini->first_cmd)
+	{
 		mini->first_cmd = new;
+		mini->first_cmd->prev = NULL;	//!	zaten calloc ile açıldı NULL
+	}
 	else
-		mini->last_cmd->next = new;		//! listeyi bağlamak için
-		//mini->last_cmd = new;       	//! listenin son elemanını göstermek için
-	mini->last_cmd = new;				//! her case içerisinde yapıldığı için buraya taşıdım.
+	{
+		mini->last_cmd->next = new;
+		new->prev = mini->last_cmd;
+	}
+	mini->last_cmd = new;
 	mini->start = mini->end + 1;
 }
 
@@ -53,20 +52,26 @@ void	env_add(t_minishell *mini, char *name, char *value)
 {
 	t_env	*new;
 
-	new = s_malloc(NULL, 1, sizeof(t_env));
+	new = s_malloc(mini, 1, sizeof(t_env));
 	new->name = name;
 	new->value = value;
-	new->next = NULL; //* calloc üzerince açtığımız için define'ı NULL olarak gelmektedir.
+	new->next = NULL;
 	if (!mini->first_env)
 		mini->first_env = new;
 	else
 		mini->last_env->next = new;
-	mini->last_env = new; //! her case içerisinde yapıldığı için buraya taşıdım.
+	mini->last_env = new;
 }
-/*
-	line = ome"r"|arif
 
-	cmd = ome
-	cmd = r	status D_QUOTE
-	cmd = |
-	cmd = arif */
+void	line_add(t_minishell *mini)
+{
+	t_line	*new;
+
+	new = s_malloc(mini, 1, sizeof(t_line));
+	new->line = mini->line;
+	if (!mini->first_line)
+		mini->first_line = new;
+	else
+		mini->last_line->next = new;
+	mini->last_line = new;
+}

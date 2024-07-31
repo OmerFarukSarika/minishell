@@ -5,8 +5,22 @@ LIBS = -lreadline
 LIBFT_PATH = libft
 LIBFT = $(LIBFT_PATH)/libft.a
 
-SRCS		= main.c error.c finish.c env.c allocation.c check.c  list_creating.c \
-				LEXER/lexer.c
+SRCS		=	main.c	error.c	allocation.c	check.c	list_creating.c	env.c \
+				FINISH/finish.c \
+				FINISH/finish2.c \
+				FINISH/fd_close.c \
+				LEXER/lexer.c \
+				LEXER/edit_list.c \
+				LEXER/lexer_utils.c \
+				EXPANDER/expander.c\
+				EXPANDER/expander_utils.c\
+				EXPANDER/special_parameters.c\
+				PARSER/parser.c \
+				PARSER/fd_set_pipe.c \
+				PARSER/fd_set_redirection.c \
+
+
+
 
 
 OBJS = $(SRCS:.c=.o)
@@ -39,4 +53,11 @@ re: fclean all
 
 f: fclean
 
-.PHONY: all clean fclean re leaks f
+c : clean
+
+l : leaks
+
+r:  f all c
+	@valgrind --leak-check=full --show-leak-kinds=all --log-file=leaks.txt ./$(NAME)
+
+PHONY: all clean fclean re leaks f c r l

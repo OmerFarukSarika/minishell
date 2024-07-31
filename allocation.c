@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   allocation.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor < agungor@student.42kocaeli.com    +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 18:47:07 by osarikay          #+#    #+#             */
-/*   Updated: 2024/06/20 20:26:13 by agungor          ###   ########.fr       */
+/*   Updated: 2024/07/14 11:54:49 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,9 @@ void	*s_malloc(t_minishell *mini, long count, size_t size)
 {
 	void	*result;
 
-	result = NULL;
 	result = ft_calloc(count, size);
 	if (!result)
-		general_exit(mini, -11);
+		general_free(mini, PROGRAM_FREE, -11);
 	return (result);
 }
 
@@ -30,7 +29,7 @@ t_env	*ft_lstnew_env(void *name, void *value)
 	new = malloc(sizeof(t_env));
 	if (!new)
 		return (0);
-    new->name = name;
+	new->name = name;
 	new->value = value;
 	return (new);
 }

@@ -3,19 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isalnum.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
+/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/10/09 17:26:56 by osarikay          #+#    #+#             */
-/*   Updated: 2023/10/27 17:06:51 by osarikay         ###   ########.fr       */
+/*   Created: 2023/10/11 17:42:50 by agungor           #+#    #+#             */
+/*   Updated: 2024/07/21 20:45:46 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
+
 int	ft_isalnum(int c)
 {
-	if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || \
-		(c >= 'A' && c <= 'Z'))
-	{
-		return (1);
-	}
-	return (0);
+	return (ft_isalpha(c) || ft_isdigit(c) || c == '_');	//! ayarlanmalı...
 }

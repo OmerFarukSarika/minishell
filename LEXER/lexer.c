@@ -6,18 +6,46 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 22:35:03 by osarikay          #+#    #+#             */
-/*   Updated: 2024/07/02 18:50:25 by agungor          ###   ########.fr       */
+/*   Updated: 2024/07/29 13:00:21 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+t_token_type	set_token(int c, int d)
+{
+	if (c == '|')
+		return (PIPE);
+	else if (c == '<' && d == '<')
+		return (D_LESS);
+	else if (c == '<')
+		return (O_LESS);
+	else if (c == '>' && d == '>')
+		return (D_GREATER);
+	else if (c == '>')
+		return (O_GREATER);
+	return (SPACE_WORD);					//!	MY_SPACE yerine SPACE_WORD dedim... ---> ilerdeki bir kaos durumunda buraya bakabiliriz :)
+}
+
+static void	which_qoute_utils(t_minishell *mini, char qoute, bool type_flag)
+{
+	if (qoute == '\'' && type_flag)
+		cmd_add(mini, O_QUOTE, WORD);
+	else if (qoute == '\'' && !type_flag)
+		cmd_add(mini, O_QUOTE, SPACE_WORD);
+	else if (qoute == '\"' && type_flag)
+		cmd_add(mini, D_QUOTE, WORD);
+	else if (qoute == '\"' && !type_flag)
+		cmd_add(mini, D_QUOTE, SPACE_WORD);
+}
+
 static void	which_qoute(t_minishell *mini)
 {
 	char	qoute;
+	bool	type_flag;
 
+	type_flag = true;
 	qoute = mini->line[mini->end];
-	//! ""omer"" ifadesinin içimdeki "" ların boşluk şeklinde link liste eklenmemesi için
 	if (mini->line[mini->end + 1] == qoute)
 	{
 		mini->end += 1;
@@ -28,96 +56,37 @@ static void	which_qoute(t_minishell *mini)
 	{
 		while (mini->line[++mini->end] != qoute && mini->line[mini->end])
 			;
+		if (mini->line[mini->end + 1] == ' ')
+			type_flag = false;
 		mini->end--;
 		mini->start++;
-		if (qoute == '\'')
-			cmd_add(mini, O_QUOTE, CMD);
-		else if (qoute == '\"')
-			cmd_add(mini, D_QUOTE, CMD);
-		mini->end++;
+		which_qoute_utils(mini, qoute, type_flag);
 		mini->start++;
-	}
-}
-
-static void	process_space(t_minishell *mini)
-{
-	while (mini->line[mini->end] == ' ' && mini->line[mini->end + 1] == ' ')
 		mini->end++;
-	if (mini->line[mini->end + 1] == ' ')
-		cmd_add(mini, NO_QUOTE, CMD);
-	else if (mini->line[mini->end] == ' ')
-		cmd_add(mini, NO_QUOTE, SPACE);
-}
-
-static void	process_redirect(t_minishell *mini, char redirect)
-{
-	bool	flag;
-
-	flag = false;
-	mini->end--;
-	if (mini->end >= mini->start)
-	{
-		cmd_add(mini, NO_QUOTE, CMD);
-		write(1, "D\n", 2);
-	} 
-	mini->end++;
-	if (mini->line[mini->end + 1] == redirect)
-	{
-		mini->end++;
-		flag = true;
 	}
-	if (!flag && redirect == '<')
-		cmd_add(mini, NO_QUOTE, O_LESS);
-	else if (!flag && redirect == '>')
-		cmd_add(mini, NO_QUOTE, O_GREATER);
-	else if (flag && redirect == '<')
-		cmd_add(mini, NO_QUOTE, D_LESS);
-	else if (flag && redirect == '>')
-		cmd_add(mini, NO_QUOTE, D_GREATER);
-}
-
-static void	process_pipe(t_minishell *mini)
-{
-	if (mini->line[mini->end] == '|')
-		cmd_add(mini, NO_QUOTE, PIPE);
-	else
-		cmd_add(mini, NO_QUOTE, CMD);
 }
 
 void	lexer(t_minishell *mini)
 {
-	while (mini->line[++mini->end])
+	while (mini->line && mini->line[++mini->end])
 	{
 		if (mini->line[mini->end] == '\'' || mini->line[mini->end] == '\"')
-		{
-			write(1, "a\n", 2);
 			which_qoute(mini);
-		}
-		else if ((mini->line[mini->end + 1] == ' '
-				|| mini->line[mini->end] == ' '))
+		else if (mini->line[mini->end] == '<')
+			process_redirect(mini, '<');
+		else if (mini->line[mini->end] == '>')
+			process_redirect(mini, '>');
+		else if (mini->line[mini->end + 1] == ' '
+			|| mini->line[mini->end] == ' ')
 			process_space(mini);
 		else if (mini->line[mini->end + 1] == '|'
 			|| mini->line[mini->end] == '|')
 			process_pipe(mini);
-		else if (mini->line[mini->end] == '<')
-		{
-			process_redirect(mini, '<');
-		}
-		else if (mini->line[mini->end] == '>')
-			process_redirect(mini, '>');
 		else if (mini->line[mini->end + 1] == '\0')
-		{
-			write(1, "E\n", 2);
-			cmd_add(mini, NO_QUOTE, MY_NULL);
-		}
-		else if (mini->line[mini->end + 1] == '\''
-			|| mini->line[mini->end + 1] == '\"')
-		{
-			write(1, "b\n", 2);
-			cmd_add(mini, MY_SPACE, CMD);
-		}
+			cmd_add(mini, NO_QUOTE, WORD);
+		else if (mini->line[mini->end + 1] == '\'') //! bunları ayırdım ve NO_QUOTE durumunu değiştirdim. Hangi case için çalışırse quote durumunu değişmektedir.
+			cmd_add(mini, O_QUOTE, WORD);
+		else if (mini->line[mini->end + 1] == '\"')
+			cmd_add(mini, D_QUOTE, WORD);
 	}
-	//!normalize_quotes(mini);
 }
-//* ->> ""arif"" girdisinde arif ifadesinin yutulmaması için
-//! parçalamanın caseleri burada bulunacak ve içerisine de buradaki (cmd_add) fonksiyonuna göre çalışacak

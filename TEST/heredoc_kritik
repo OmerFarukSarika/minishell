@@ -1,0 +1,11 @@
+bash-3.2$ echo arif << omer
+> dlaksm
+> aslkdm
+> arif
+
+
+bash-3.2$ echo arif << omer
+> sşalmş
+> aslkdna
+> omer
+arif
