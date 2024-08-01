@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/25 11:53:14 by agungor           #+#    #+#             */
-/*   Updated: 2024/07/31 19:12:03 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/01 15:29:19 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,13 +61,6 @@ static void	create_abstract_tree(t_minishell *mini)
 			manage_node_pipe(mini, token);
 		token = token->next;
 	}
-	/* t_pipe	*pipe = mini->first_pipe;
-	while (pipe)
-	{
-		printf("token_str = %s\n", pipe->token->str);
-		pipe = pipe->next;
-	}
-	exit(0); */
 }
 
 static void	edit_type_redirection(t_minishell *mini)
@@ -85,6 +78,8 @@ static void	edit_type_redirection(t_minishell *mini)
 			cmd->next->type = CREAT_APPEND_FILE;
 		else if (cmd->type == O_LESS)
 			cmd->next->type = EXISTS_FILE;
+		else if (cmd->type == D_LESS)
+			cmd->next->type = HEREDOC;
 		else if (flag && (cmd->type == WORD || cmd->type == SPACE_WORD))
 		{
 			cmd->type = CMD;

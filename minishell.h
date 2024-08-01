@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:36:06 by osarikay          #+#    #+#             */
-/*   Updated: 2024/07/31 19:11:16 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/01 16:01:35 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ typedef enum e_token //e_token_type
 	CREAT_FILE,
 	CREAT_APPEND_FILE,
 	EXISTS_FILE,
+	HEREDOC,
 }					t_token_type;
 
 typedef struct s_line
@@ -128,6 +129,8 @@ typedef struct s_minishell
 	t_pipe			*last_pipe;
 	t_cmd			*first_command;		//! sadece list freelenmeli	--> token bilgisi değil
 	t_cmd			*last_command;
+	
+	char			*heredoc_str;
 
 }					t_minishell;
 
@@ -163,6 +166,8 @@ int					setup_redirection_fds(t_token *token, int fd_input, int fd_output);
 void				creat_fd_pipe_function(t_token **cmd);
 void				fd_cleanup(t_minishell *mini);
 
+void				executor(t_minishell *mini);
+
 void				process_pipe(t_minishell *mini);
 void				process_redirect(t_minishell *mini, char redirect);
 void				process_space(t_minishell *mini);
@@ -173,5 +178,7 @@ int					is_token(char *str, int i);
 // ! void    			special_parameters(t_minishell  *mini);
 int					is_special(t_minishell *mini, t_token *cmd);
 void				merge_strings_with_result(t_minishell *mini, t_token *cmd, int start, int end);
+
+
 
 #endif

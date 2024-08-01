@@ -1,0 +1,7 @@
+{
+	"files.associations": {
+		"*.txt": "markdown",
+		"*.c": "c",
+		"minishell": "c"
+	}
+}

@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/29 10:21:45 by agungor           #+#    #+#             */
-/*   Updated: 2024/07/31 19:10:38 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/01 15:21:19 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,12 +51,11 @@ static int handle_file_fd(t_token *token, int *fd_input, int *fd_output)
 		status = safe_open(token, fd_input, EXISTS_FILE);
 	else if (token->type == D_LESS)												//* burada ayarlanmalı
 	{
-		creat_fd_pipe_function(&token);
-		//!token->fd[0] = STDIN_FILENO;
+		creat_fd_pipe_function(&token);												//* STDOUT_FILENO tarafından alınan string fd[0] 'na yazılmalı (yani pipe'ın yazma ucuna) command inputana da fd[1] verilmelidir.
+		*fd_input = token->fd[1];
 	}
 	return (status);	
 }
-
 
 //!bu fonksiyon pipelardan sonra çalışıp gerekli fd değişikliklerini yapmakla sorumludur.
 
@@ -74,8 +73,10 @@ int setup_redirection_fds(t_token *token, int fd_input, int fd_output)
 				return (-1);
 			token = token->next;
 		}
-		temp->fd[0] = fd_input;
-		temp->fd[1] = fd_output;
+		if (fd_input != 0)
+			temp->fd[0] = fd_input;
+		if (fd_output != 1)
+			temp->fd[1] = fd_output;
 		if (token && token->type == PIPE)
 			token = token->next;
 	}

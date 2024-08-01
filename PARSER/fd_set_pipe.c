@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/27 17:07:26 by agungor           #+#    #+#             */
-/*   Updated: 2024/07/31 19:11:22 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/01 15:25:08 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,18 +58,9 @@ static void setup_pipe_node_fds(t_minishell *mini)
 			cmd->next->token->fd[0] = pipe->token->fd[1];
 			cmd = cmd->next;
 		}
-		/* write(1, "\n\n\n*******PIPE*******\n\n\n", 24);
-		printf("str 		= %s\n", pipe->token->str);
-		printf("fd_input	= %u\n", pipe->token->fd[0]);
-		printf("fd_output	= %u\n", pipe->token->fd[1]);
-		printf("\n");*/
 		printf("%d.tur\n", ++i); 
 		pipe = pipe->next;
-	/* 	if (pipe->next)
-		else
-			break; */
 	}
-	
 }
 
 static void set_default_node_fds(t_token *node)
