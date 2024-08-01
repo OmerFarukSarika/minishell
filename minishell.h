@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:36:06 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/01 16:01:35 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/01 17:36:15 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -167,6 +167,7 @@ void				creat_fd_pipe_function(t_token **cmd);
 void				fd_cleanup(t_minishell *mini);
 
 void				executor(t_minishell *mini);
+void			    exec_heredoc(t_minishell *mini);
 
 void				process_pipe(t_minishell *mini);
 void				process_redirect(t_minishell *mini, char redirect);

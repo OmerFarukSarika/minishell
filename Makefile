@@ -19,6 +19,7 @@ SRCS		=	main.c	error.c	allocation.c	check.c	list_creating.c	env.c \
 				PARSER/fd_set_pipe.c \
 				PARSER/fd_set_redirection.c \
 				EXECUTOR/executor.c \
+				EXECUTOR/heredoc.c \
 
 
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/01 16:00:55 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/01 16:38:11 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	ponzi_function(t_minishell *mini)
 
 int	main(int ac, char **av, char **env)
 {
-	t_token		*temp;
+	//t_token		*temp;
 	t_minishell	*mini;
 
 	(void)av;
@@ -93,7 +93,7 @@ int	main(int ac, char **av, char **env)
 				continue;
 			lexer(mini);
 			expander(mini);
-				temp = mini->first_cmd;
+			/* 	temp = mini->first_cmd;
 			write(1, "\n\n\n*******BEFORE*******\n\n\n", 26);
 			while (temp)
 			{
@@ -104,7 +104,7 @@ int	main(int ac, char **av, char **env)
 				printf("fd_output	= %u\n", temp->fd[1]);
 				printf("\n");
 				temp = temp->next;
-			}
+			} */
 			edit_list(mini);
 			if (parser(mini))
 				continue;
@@ -139,7 +139,7 @@ int	main(int ac, char **av, char **env)
 				temp = temp->cmd_next;
 			}
 			*/
-			temp = mini->first_cmd;
+			/* temp = mini->first_cmd;
 			write(1, "\n\n\n*******AFTER*******\n\n\n", 26);
 			while (temp)
 			{
@@ -151,7 +151,7 @@ int	main(int ac, char **av, char **env)
 				printf("\n");
 				temp = temp->next;
 			}
-			write(1, "NEREDE\n", 8);
+			write(1, "NEREDE\n", 8); */
 		}
 		general_free(mini, LINE_FREE, 0);
 		add_history(mini->line);
