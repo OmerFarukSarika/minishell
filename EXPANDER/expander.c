@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/05 15:13:02 by agungor           #+#    #+#             */
-/*   Updated: 2024/07/29 13:00:37 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/01 19:46:59 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,19 +85,22 @@ void	expander(t_minishell *mini)
 	{
 		//!special_parameters(mini);
 		mini->length = 0;
-		if (cmd->status != O_QUOTE && dolar_check(cmd))
+		if (cmd->prev && cmd->prev->type != D_LESS)
 		{
-			// expand_dollar_with_question(mini, cmd);
-			dolar_array_creating(mini, cmd);
-			mini->dolar_index = 0;
-			mini->result = ft_strdup("");
-			expander_center(mini, cmd);
-			cmd->str = ft_strdup(mini->result);
-			null_free((void *)&mini->result);
-			null_free((void *)&mini->dolar_array);
+			if (cmd->status != O_QUOTE && dolar_check(cmd))
+			{
+				// expand_dollar_with_question(mini, cmd);
+				dolar_array_creating(mini, cmd);
+				mini->dolar_index = 0;
+				mini->result = ft_strdup("");
+				expander_center(mini, cmd);
+				cmd->str = ft_strdup(mini->result);
+				null_free((void *)&mini->result);
+				null_free((void *)&mini->dolar_array);
+			}
+			else if (cmd->status == NO_QUOTE && cmd->str[0] == '~' && !cmd->str[1])
+				tilde_expander(mini, cmd);
 		}
-		else if (cmd->status == NO_QUOTE && cmd->str[0] == '~' && !cmd->str[1])
-			tilde_expander(mini, cmd);
 		cmd = cmd->next;
 	}
 }

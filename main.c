@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
+/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/01 16:38:11 by osarikay         ###   ########.fr       */
+/*   Updated: 2024/08/01 20:52:44 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,15 @@ void	ponzi_function(t_minishell *mini)
 
 int	main(int ac, char **av, char **env)
 {
-	//t_token		*temp;
+	t_token		*temp;
 	t_minishell	*mini;
 
+/* 	int fd = open("omer", O_RDONLY);
+	printf("%d\n", fd);
+	close(fd);
+	printf("%d\n", open("omer", O_RDONLY));
+	
+return 1; */
 	(void)av;
 	if (ac != 1)
 		ft_error(-1);
@@ -92,8 +98,22 @@ int	main(int ac, char **av, char **env)
 			if (general_check(mini))
 				continue;
 			lexer(mini);
+
+																																																																															/* temp = mini->last_cmd;
+																																																																															write(1, "\n\n\n******* PREV_TRAVEL *******\n\n\n", 32);
+																																																																															while (temp)
+																																																																															{
+																																																																																printf("str 		= %s\n", temp->str);
+																																																																																printf("type		= %u\n", temp->type);
+																																																																																printf("status		= %u\n", temp->status);
+																																																																																printf("fd_input	= %u\n", temp->fd[0]);
+																																																																																printf("fd_output	= %u\n", temp->fd[1]);
+																																																																																printf("\n");
+																																																																																temp = temp->prev;
+																																																																															}
+																																																																															exit(0); */
 			expander(mini);
-			/* 	temp = mini->first_cmd;
+				temp = mini->first_cmd;
 			write(1, "\n\n\n*******BEFORE*******\n\n\n", 26);
 			while (temp)
 			{
@@ -104,42 +124,42 @@ int	main(int ac, char **av, char **env)
 				printf("fd_output	= %u\n", temp->fd[1]);
 				printf("\n");
 				temp = temp->next;
-			} */
+			}
 			edit_list(mini);
 			if (parser(mini))
 				continue;
 			executor(mini);
-	/*
-	! cat1 | cat2 | dört beş kere gir sonra echo arif ---> Segmentation fault: 11 ilerde sorun çıkarabilir.
-	if (mini->first_pipe)
-	{
-		temp = mini->first_pipe;
-		write(1, "mini->first_pipe dolu\n", 23);
-	}
-	else
-		write(1, "mini->first_pipe boş\n", 23);
-			write(1, "\n\n\n*******PIPE!*******\n\n\n", 26);
-			while (temp)
-			{
-				printf("str 		= %s\n", temp->str);
-				printf("fd_input	= %u\n", temp->fd_input);
-				printf("fd_output	= %u\n", temp->fd_output);
-				printf("\n");
-				temp = temp->pipe_next;
-			}
-	if (mini->first_cmd)
-		temp = mini->first_command;
-			write(1, "\n\n\n*******CMD*******\n\n\n", 24);
-			while (temp)
-			{
-				printf("str 		= %s\n", temp->str);
-				printf("fd_input	= %u\n", temp->fd_input);
-				printf("fd_output	= %u\n", temp->fd_output);
-				printf("\n");
-				temp = temp->cmd_next;
-			}
-			*/
-			/* temp = mini->first_cmd;
+																																																																																																					/*
+																																																																																																					! cat1 | cat2 | dört beş kere gir sonra echo arif ---> Segmentation fault: 11 ilerde sorun çıkarabilir.
+																																																																																																					if (mini->first_pipe)
+																																																																																																					{
+																																																																																																						temp = mini->first_pipe;
+																																																																																																						write(1, "mini->first_pipe dolu\n", 23);
+																																																																																																					}
+																																																																																																					else
+																																																																																																						write(1, "mini->first_pipe boş\n", 23);
+																																																																																																							write(1, "\n\n\n*******PIPE!*******\n\n\n", 26);
+																																																																																																							while (temp)
+																																																																																																							{
+																																																																																																								printf("str 		= %s\n", temp->str);
+																																																																																																								printf("fd_input	= %u\n", temp->fd_input);
+																																																																																																								printf("fd_output	= %u\n", temp->fd_output);
+																																																																																																								printf("\n");
+																																																																																																								temp = temp->pipe_next;
+																																																																																																							}
+																																																																																																					if (mini->first_cmd)
+																																																																																																						temp = mini->first_command;
+																																																																																																							write(1, "\n\n\n*******CMD*******\n\n\n", 24);
+																																																																																																							while (temp)
+																																																																																																							{
+																																																																																																								printf("str 		= %s\n", temp->str);
+																																																																																																								printf("fd_input	= %u\n", temp->fd_input);
+																																																																																																								printf("fd_output	= %u\n", temp->fd_output);
+																																																																																																								printf("\n");
+																																																																																																								temp = temp->cmd_next;
+																																																																																																							}
+																																																																																																							*/
+			temp = mini->first_cmd;
 			write(1, "\n\n\n*******AFTER*******\n\n\n", 26);
 			while (temp)
 			{
@@ -151,7 +171,7 @@ int	main(int ac, char **av, char **env)
 				printf("\n");
 				temp = temp->next;
 			}
-			write(1, "NEREDE\n", 8); */
+			write(1, "NEREDE\n", 8);
 		}
 		general_free(mini, LINE_FREE, 0);
 		add_history(mini->line);
