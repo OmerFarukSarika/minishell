@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/01 20:52:44 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/02 18:09:10 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -171,7 +171,6 @@ return 1; */
 				printf("\n");
 				temp = temp->next;
 			}
-			write(1, "NEREDE\n", 8);
 		}
 		general_free(mini, LINE_FREE, 0);
 		add_history(mini->line);

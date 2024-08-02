@@ -2,6 +2,7 @@
 	"files.associations": {
 		"*.txt": "markdown",
 		"*.c": "c",
-		"minishell": "c"
+		"minishell": "c",
+		"minishell.h": "c"
 	}
 }

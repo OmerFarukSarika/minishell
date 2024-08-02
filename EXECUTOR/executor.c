@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   executor.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/01 12:50:10 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/01 20:52:28 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/02 16:11:20 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,5 +15,5 @@
 void	executor(t_minishell *mini)
 {
 	exec_heredoc(mini);
-	exec_run(mini);
+	builtin(mini);
 }

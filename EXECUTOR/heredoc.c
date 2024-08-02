@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/01 17:35:19 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/01 20:52:25 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/02 16:08:42 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	check_end_of_file(char *res, char *eof, char *last_line)
 		if (!(ft_strncmp(last_line, eof, len1)))
 		{
 			//! alttaki satır kontrol amaçlıdır...
-			//*ft_putstr_fd(res, 1);
+			ft_putstr_fd(res, 1);
 			return (-1);
 		}
 	return (0);

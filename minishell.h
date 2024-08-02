@@ -6,7 +6,7 @@
 /*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:36:06 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/01 17:36:15 by osarikay         ###   ########.fr       */
+/*   Updated: 2024/08/02 16:11:26 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -181,5 +181,8 @@ int					is_special(t_minishell *mini, t_token *cmd);
 void				merge_strings_with_result(t_minishell *mini, t_token *cmd, int start, int end);
 
 
+
+void				builtin(t_minishell *mini);
+int					ft_echo(t_minishell *mini, t_token *token);
 
 #endif

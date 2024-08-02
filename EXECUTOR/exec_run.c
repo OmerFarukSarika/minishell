@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_run.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/01 20:24:50 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/01 20:52:33 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/02 14:34:46 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@
 	
 	
  */
-
+/* 
 void	exec_run(t_minishell *mini)
 {
 	int	pid;
@@ -46,4 +46,4 @@ void	exec_run(t_minishell *mini)
 	{
 		if (toke)
 	}
-}
+} */
