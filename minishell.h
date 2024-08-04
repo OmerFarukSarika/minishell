@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
+/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:36:06 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/02 16:11:26 by osarikay         ###   ########.fr       */
+/*   Updated: 2024/08/04 12:06:13 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ typedef enum e_token //e_token_type
 	CREAT_APPEND_FILE,
 	EXISTS_FILE,
 	HEREDOC,
+	BUILTIN,
 }					t_token_type;
 
 typedef struct s_line
@@ -92,6 +93,7 @@ typedef struct s_token			//token_type
 	struct s_token	*next;
 	struct s_token	*prev; //! kaldırılabilir
 
+
 	//* iki tane struct oluştur... 
 	
 	//!	struct s_cmd	*cmd_next;
@@ -132,6 +134,13 @@ typedef struct s_minishell
 	
 	char			*heredoc_str;
 
+
+
+
+	int				cmd_count;
+	int				builtin_count;
+	char			***execve_str;
+
 }					t_minishell;
 
 # define MY_MINI_NAME "🚀🚀🚀 MINISHELL 🚀🚀🚀$> "
@@ -144,6 +153,8 @@ void				pipe_free(t_minishell *mini);
 void				command_free(t_minishell *mini);
 int					general_free(t_minishell *mini, t_mode free_type,
 						int error_num);
+void				execve_str_free(t_minishell	*mini);
+
 int					general_check(t_minishell *mini);
 int					dolar_check(t_token *cmd);
 t_token_type				set_token(int c, int d);
@@ -167,7 +178,9 @@ void				creat_fd_pipe_function(t_token **cmd);
 void				fd_cleanup(t_minishell *mini);
 
 void				executor(t_minishell *mini);
-void			    exec_heredoc(t_minishell *mini);
+void			    manage_heredoc_input(t_minishell *mini);
+void				analyze_code_type(t_minishell *mini);
+void				prepare_executor(t_minishell *mini);
 
 void				process_pipe(t_minishell *mini);
 void				process_redirect(t_minishell *mini, char redirect);
@@ -182,7 +195,7 @@ void				merge_strings_with_result(t_minishell *mini, t_token *cmd, int start, in
 
 
 
-void				builtin(t_minishell *mini);
+//*void				builtin(t_minishell *mini); omerimm
 int					ft_echo(t_minishell *mini, t_token *token);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
+/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/02 18:09:10 by osarikay         ###   ########.fr       */
+/*   Updated: 2024/08/04 11:55:07 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ return 1; */
 		if ((!mini->line || !mini->line[0]))
 		{
 			general_free(mini, PROGRAM_FREE, 0);
-			printf("arif");
+			//!printf("arif");
 			exit(0);
 		}
 		else
@@ -113,7 +113,7 @@ return 1; */
 																																																																															}
 																																																																															exit(0); */
 			expander(mini);
-				temp = mini->first_cmd;
+				/* temp = mini->first_cmd;
 			write(1, "\n\n\n*******BEFORE*******\n\n\n", 26);
 			while (temp)
 			{
@@ -124,10 +124,22 @@ return 1; */
 				printf("fd_output	= %u\n", temp->fd[1]);
 				printf("\n");
 				temp = temp->next;
-			}
+			} */
 			edit_list(mini);
 			if (parser(mini))
 				continue;
+			/* temp = mini->first_cmd;
+			write(1, "EXECUTOR START\n", 16);
+			while (temp)
+			{
+				printf("str 		= %s\n", temp->str);
+				printf("type		= %u\n", temp->type);
+				printf("status		= %u\n", temp->status);
+				printf("fd_input	= %u\n", temp->fd[0]);
+				printf("fd_output	= %u\n", temp->fd[1]);
+				printf("\n");
+				temp = temp->next;
+			} */
 			executor(mini);
 																																																																																																					/*
 																																																																																																					! cat1 | cat2 | dört beş kere gir sonra echo arif ---> Segmentation fault: 11 ilerde sorun çıkarabilir.

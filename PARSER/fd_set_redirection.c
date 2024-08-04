@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/29 10:21:45 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/01 15:21:19 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/04 01:54:25 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,11 @@ static int handle_file_fd(t_token *token, int *fd_input, int *fd_output)
 int setup_redirection_fds(t_token *token, int fd_input, int fd_output)
 {
 	t_token	*temp;
-
+	
+	temp = NULL;
 	while (token)
 	{
+		//!write(1, "setup_redirection_fds\n", 23);				debug için
 		while (token && token->type != PIPE)
 		{
 			if (token->type == CMD)
@@ -73,9 +75,9 @@ int setup_redirection_fds(t_token *token, int fd_input, int fd_output)
 				return (-1);
 			token = token->next;
 		}
-		if (fd_input != 0)
+		if (temp && fd_input != 0)
 			temp->fd[0] = fd_input;
-		if (fd_output != 1)
+		if (temp && fd_output != 1)
 			temp->fd[1] = fd_output;
 		if (token && token->type == PIPE)
 			token = token->next;

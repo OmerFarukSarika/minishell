@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
+/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/01 17:35:19 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/02 16:08:42 by osarikay         ###   ########.fr       */
+/*   Updated: 2024/08/03 15:26:10 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	heredoc_join(t_minishell *mini, t_token *token)
 	}
 }
 
-void    exec_heredoc(t_minishell *mini)
+void    manage_heredoc_input(t_minishell *mini)
 {
     t_token	*token;
 
