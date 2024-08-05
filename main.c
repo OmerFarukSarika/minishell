@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/04 14:45:08 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/05 19:58:02 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ return 1; */
 	mini->status = 0;
 	while (1)
 	{
+		fd_cleanup(mini);
 		mini->line = readline(MY_MINI_NAME);
 		line_add(mini);
 		//!ponzi_function(mini);

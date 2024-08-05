@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:36:06 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/04 16:49:54 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/05 19:20:21 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,8 @@ typedef struct s_env
 typedef struct s_cmd
 {
 	struct s_token	*token;			//! ilgili tokenın (sadece cmdlerin) bilgisini tutacak node.
-	
+	char			**str;			//! *** yerine cmdlerin noodlarında tutmak daha mantıklı...
+	char			*path;		//! çalışacak komutun pathi
 	struct s_cmd	*next;		//* cmdlerin arasında gezmemi sağlayacak node.
 	struct s_cmd	*prev;
 	
@@ -139,8 +140,8 @@ typedef struct s_minishell
 
 	int				cmd_count;
 	int				builtin_count;
-	char			***execve_str;
-	char			**path_str;
+	//!char			***execve_str;
+	char			**path_str;		//! çalışacak komutun pathi
 
 }					t_minishell;
 
@@ -182,6 +183,7 @@ void				executor(t_minishell *mini);
 void			    manage_heredoc_input(t_minishell *mini);
 void				analyze_code_type(t_minishell *mini);
 void				prepare_executor(t_minishell *mini);
+void				check_command_with_access(t_minishell *mini);
 
 void				process_pipe(t_minishell *mini);
 void				process_redirect(t_minishell *mini, char redirect);

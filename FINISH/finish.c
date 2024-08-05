@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 15:32:09 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/04 12:05:47 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/05 19:23:31 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,8 @@ int	general_free(t_minishell *mini, t_mode free_type, int error_num)
 				pipe_free(mini);
 			if (mini->first_command)
 				command_free(mini);
-			if (mini->execve_str)
-				execve_str_free(mini);
+			/* if (mini->execve_str)
+				execve_str_free(mini); */
 			fd_cleanup(mini);
 		}
 		else if (free_type == PROGRAM_FREE)

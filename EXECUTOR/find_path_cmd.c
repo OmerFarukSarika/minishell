@@ -6,13 +6,13 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/04 18:35:33 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/04 18:48:38 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/05 19:23:17 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static void	create_path_str(t_minishell *mini)
+/* static void	create_path_str(t_minishell *mini)
 {
 	t_env	*env;
 
@@ -48,6 +48,7 @@ void	check_command_with_access(t_minishell *mini)
 	cmd = mini->first_command;
 	while (cmd)
 	{
-		create_cmd_path(cmd->token->str);
+		while ()
+		create_cmd_path(cmd->token->str,);
 	}
-}
+} */

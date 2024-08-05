@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/01 20:24:50 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/04 18:41:40 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/05 19:56:51 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,10 @@ static void	prepare_execve_args(t_minishell	*mini)
 	bool	flag;
 	int		i;
 	int		j;
+	t_cmd	*cmd;
 	t_token	*token;
 
-	i = 0;
+	cmd = mini->first_command;
 	token = mini->first_cmd;
 	while(token)
 	{
@@ -56,39 +57,43 @@ static void	prepare_execve_args(t_minishell	*mini)
 		{
 			if (token->type == BUILTIN)
 				flag = false;
-			else if ((token->type == CMD || token->type == WORD) && flag)						
-				mini->execve_str[i][++j] = token->str; //* burası line içerisindeki yakalanmış olan ilk cmd nin tutulup execve_str[0][0] ifadesine atanmasıdır. daha sonradan da soldaki en başa atmamız gerekmektedir.
+			else if ((token->type == CMD || token->type == WORD) && flag)
+				cmd->str[++j] = token->str; //* burası line içerisindeki yakalanmış olan ilk cmd nin tutulup execve_str[0][0] ifadesine atanmasıdır. daha sonradan da soldaki en başa atmamız gerekmektedir.
 			token = token->next;
 		}
 		if (token)			
 			token = token->next;
-		if (flag)
-			i++;
+		if (cmd)
+			cmd = cmd->next;
 	}
-/* 	i = -1;
-	while (mini->execve_str[++i])
+
+
+
+	i = 1;
+	t_cmd	*temp = mini->first_command;
+	while (temp)
 	{
 		j = -1;
 		printf("\n");
-		printf("%d", i);
+		printf("%d", i++);
 		printf("\n");
-		while (i < mini->cmd_count && mini->execve_str[i][++j])
+		while (/* i < mini->cmd_count &&  */temp->str[++j])
 		{
-			printf("%s\n", mini->execve_str[i][j]);
+			printf("%s\n", temp->str[j]);
 		}
-	} */
+		temp = temp->next;
+	}
 }
 
 static void  allocate_execve_cmd(t_minishell *mini)
 {
 	bool	flag;
-	int		i;
 	int		argc;
+	t_cmd	*cmd;
 	t_token	*token;
 	
-	i = -1;
 	token = mini->first_cmd;
-	mini->execve_str = s_malloc(mini, mini->cmd_count + 1, sizeof(char ***));
+	cmd = mini->first_command;
 	while (token)
 	{
 		argc = 0;
@@ -102,7 +107,9 @@ static void  allocate_execve_cmd(t_minishell *mini)
 			token = token->next;
 		}
 		if (argc)
-			mini->execve_str[++i] = s_malloc(mini, argc + 1, sizeof(char **));
+			cmd->str = s_malloc(mini, argc + 1, sizeof(char **));
+		if (cmd)
+			cmd = cmd->next;
 		if (token)
 			token = token->next;
 	}	
@@ -113,11 +120,11 @@ void	prepare_executor(t_minishell *mini)
 	write(1, "PREPARE_EXECUTOR_START\n", 24);
 	
 	
-	
 	if(mini->cmd_count > 0)
 	{	
 		allocate_execve_cmd(mini);
 		prepare_execve_args(mini);
 		//* fork üzerinden çalışacak execve
 	}
+//!	check_command_with_access(mini);
 }

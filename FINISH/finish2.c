@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/30 14:01:36 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/04 12:13:51 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/05 19:23:42 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	command_free(t_minishell *mini)
 	}
 }
 
-void	execve_str_free(t_minishell	*mini)
+/* void	execve_str_free(t_minishell	*mini)
 {
 	int	i;
 	int	j;
@@ -53,4 +53,4 @@ void	execve_str_free(t_minishell	*mini)
 		free(mini->execve_str[i]);
 	}
 	free(mini->execve_str);
-}
+} */
