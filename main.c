@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/04 11:55:07 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/04 14:45:08 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ return 1; */
 																																																																															}
 																																																																															exit(0); */
 			expander(mini);
-				/* temp = mini->first_cmd;
+				temp = mini->first_cmd;
 			write(1, "\n\n\n*******BEFORE*******\n\n\n", 26);
 			while (temp)
 			{
@@ -124,7 +124,7 @@ return 1; */
 				printf("fd_output	= %u\n", temp->fd[1]);
 				printf("\n");
 				temp = temp->next;
-			} */
+			}
 			edit_list(mini);
 			if (parser(mini))
 				continue;

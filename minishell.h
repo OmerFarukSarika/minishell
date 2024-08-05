@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:36:06 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/04 12:06:13 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/04 16:49:54 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,6 +140,7 @@ typedef struct s_minishell
 	int				cmd_count;
 	int				builtin_count;
 	char			***execve_str;
+	char			**path_str;
 
 }					t_minishell;
 

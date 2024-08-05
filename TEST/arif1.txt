@@ -1,0 +1,18 @@
+pipe_nasıl gider
+echo pipe_nasıl gider > '|'batuflex
+echo pipe_nasıl gider > "|"batuflex
+pipe_nasıl gider
+echo pipe_nasıl gider > '|'batuflex
+echo pipe_nasıl gider > "|"batuflex
+pipe_nasıl gider
+echo pipe_nasıl gider > '|'batuflex
+echo pipe_nasıl gider > "|"batuflex
+pipe_nasıl gider
+echo pipe_nasıl gider > '|'batuflex
+echo pipe_nasıl gider > "|"batuflex
+pipe_nasıl gider
+echo pipe_nasıl gider > '|'batuflex
+echo pipe_nasıl gider > "|"batuflex
+pipe_nasıl gider
+echo pipe_nasıl gider > '|'batuflex
+echo pipe_nasıl gider > "|"batuflex

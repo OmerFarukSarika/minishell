@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/01 20:24:50 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/04 13:03:32 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/04 18:41:40 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,8 @@
 
 
 	* ENV tekrardan double pointer noktasına geri çekilmeli	---> name=value ikilisi sağlanmaz ise eklenmemeli 
-
-	
 	
  */
-
-/* static void	edit_list_for_execve_parameters(t_token	*token)
-{
-	
-} */
 
 static void	prepare_execve_args(t_minishell	*mini)
 {
@@ -72,7 +65,7 @@ static void	prepare_execve_args(t_minishell	*mini)
 		if (flag)
 			i++;
 	}
-	i = -1;
+/* 	i = -1;
 	while (mini->execve_str[++i])
 	{
 		j = -1;
@@ -83,9 +76,8 @@ static void	prepare_execve_args(t_minishell	*mini)
 		{
 			printf("%s\n", mini->execve_str[i][j]);
 		}
-	}
+	} */
 }
-
 
 static void  allocate_execve_cmd(t_minishell *mini)
 {
@@ -119,6 +111,9 @@ static void  allocate_execve_cmd(t_minishell *mini)
 void	prepare_executor(t_minishell *mini)
 {
 	write(1, "PREPARE_EXECUTOR_START\n", 24);
+	
+	
+	
 	if(mini->cmd_count > 0)
 	{	
 		allocate_execve_cmd(mini);
