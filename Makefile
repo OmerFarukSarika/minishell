@@ -23,9 +23,11 @@ SRCS		=	main.c	error.c	allocation.c	check.c	list_creating.c	env.c \
 				EXECUTOR/analyze_code_type.c \
 				EXECUTOR/exec_prepare.c \
 				EXECUTOR/fork_section.c \
-
-#				BUILTIN/builtin.c \
-#				BUILTIN/echo.c \
+				BUILTIN/builtin.c \
+				BUILTIN/echo.c \
+				BUILTIN/pwd.c \
+				BUILTIN/env.c \
+				BUILTIN/cd.c \
 
 
 

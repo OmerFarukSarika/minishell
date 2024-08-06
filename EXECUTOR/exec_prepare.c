@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_prepare.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/01 20:24:50 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/05 19:56:51 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/06 20:28:21 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,7 @@ static void  allocate_execve_cmd(t_minishell *mini)
 
 void	prepare_executor(t_minishell *mini)
 {
-	write(1, "PREPARE_EXECUTOR_START\n", 24);
+	//write(1, "PREPARE_EXECUTOR_START\n", 24);
 	
 	
 	if(mini->cmd_count > 0)

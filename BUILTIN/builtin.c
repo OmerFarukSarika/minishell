@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/02 14:35:07 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/03 15:57:02 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/06 20:12:07 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,24 +30,24 @@
 
 #include "../minishell.h"
 
-// int single_exec_builtin(t_minishell *mini, t_token *token)
-// {
-//     if (ft_strncmp(token->str, "echo", 4) == 0)
-//         ft_echo(mini, token);
-//     /* else if (ft_strncmp(token->str, "cd", 2) == 0)
-//         ft_cd(mini, token);
-//     else if (ft_strncmp(token->str, "pwd", 3) == 0)
-//         ft_pwd(mini, token);
-//     else if (ft_strncmp(token->str, "export", 6) == 0)
-//         ft_export(mini, token);
-//     else if (ft_strncmp(token->str, "unset", 5) == 0)
-//         ft_unset(mini, token);
-//     else if (ft_strncmp(token->str, "env", 3) == 0)
-//         ft_env(mini, token);
-//     else if (ft_strncmp(token->str, "exit", 4) == 0)
-//         ft_exit(mini, token); */
-//     return (0);
-// }
+int single_exec_builtin(t_minishell *mini, t_token *token)
+{
+    if (ft_strncmp(token->str, "echo", 4) == 0)
+        ft_echo(mini, token);
+    else if (ft_strncmp(token->str, "pwd", 3) == 0)
+        ft_pwd(mini);
+    else if (ft_strncmp(token->str, "env", 3) == 0)
+        ft_env(mini);
+    else if (ft_strncmp(token->str, "cd", 2) == 0)
+        ft_cd(mini, token);
+    /* else if (ft_strncmp(token->str, "export", 6) == 0)
+        ft_export(mini, token);
+    else if (ft_strncmp(token->str, "unset", 5) == 0)
+        ft_unset(mini, token);
+    else if (ft_strncmp(token->str, "exit", 4) == 0)
+        ft_exit(mini, token); */
+    return (0);
+}
 
 /* int multi_exec_builtin(t_minishell *mini, char *str)
 {
@@ -68,44 +68,15 @@
     return (0);
 } */
 
-/* int is_builtin_omerim(t_minishell *mini)
-{
-    if (ft_strncmp(mini->first_cmd->str, "echo", 4) == 0)
-        return (1);
-    else if (ft_strncmp(mini->first_cmd->str, "cd", 2) == 0)
-        return (1);
-    else if (ft_strncmp(mini->first_cmd->str, "pwd", 3) == 0)
-        return (1);
-    else if (ft_strncmp(mini->first_cmd->str, "export", 6) == 0)
-        return (1);
-    else if (ft_strncmp(mini->first_cmd->str, "unset", 5) == 0)
-        return (1);
-    else if (ft_strncmp(mini->first_cmd->str, "env", 3) == 0)
-        return (1);
-    else if (ft_strncmp(mini->first_cmd->str, "exit", 4) == 0)
-        return (1);
-    else
-        return (0);
-} */
-/* 
 void	builtin(t_minishell *mini)
 {
     t_token *token;
-    //int flag;
 
-    //flag = 0;
     token = mini->first_cmd;
-    while (token && token->next)
+    while (token)
     {
-        if (token->type == PIPE)
-            flag = 1 ;
-        if (is_builtin(mini))
-        {
-            //if (!flag)
+        if (token->type == BUILTIN)
                 single_exec_builtin(mini, token);
-             else
-                multi_exec_builtin(mini, token->str);
-        }
         token = token->next;   
     }
-} */
+}

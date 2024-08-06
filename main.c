@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:21:42 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/05 19:58:02 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/06 20:30:18 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	ponzi_function(t_minishell *mini)
 
 int	main(int ac, char **av, char **env)
 {
-	t_token		*temp;
+	//t_token		*temp;
 	t_minishell	*mini;
 
 /* 	int fd = open("omer", O_RDONLY);
@@ -114,8 +114,8 @@ return 1; */
 																																																																															}
 																																																																															exit(0); */
 			expander(mini);
-				temp = mini->first_cmd;
-			write(1, "\n\n\n*******BEFORE*******\n\n\n", 26);
+				//temp = mini->first_cmd;
+			/* write(1, "\n\n\n*******BEFORE*******\n\n\n", 26);
 			while (temp)
 			{
 				printf("str 		= %s\n", temp->str);
@@ -125,7 +125,7 @@ return 1; */
 				printf("fd_output	= %u\n", temp->fd[1]);
 				printf("\n");
 				temp = temp->next;
-			}
+			} */
 			edit_list(mini);
 			if (parser(mini))
 				continue;
@@ -172,7 +172,7 @@ return 1; */
 																																																																																																								temp = temp->cmd_next;
 																																																																																																							}
 																																																																																																							*/
-			temp = mini->first_cmd;
+			/* temp = mini->first_cmd;
 			write(1, "\n\n\n*******AFTER*******\n\n\n", 26);
 			while (temp)
 			{
@@ -182,8 +182,8 @@ return 1; */
 				printf("fd_input	= %u\n", temp->fd[0]);
 				printf("fd_output	= %u\n", temp->fd[1]);
 				printf("\n");
-				temp = temp->next;
-			}
+				temp = temp->next; 
+			} */
 		}
 		general_free(mini, LINE_FREE, 0);
 		add_history(mini->line);

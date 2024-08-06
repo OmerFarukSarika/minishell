@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/27 23:36:06 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/05 19:20:21 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/06 20:12:21 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -198,7 +198,11 @@ void				merge_strings_with_result(t_minishell *mini, t_token *cmd, int start, in
 
 
 
-//*void				builtin(t_minishell *mini); omerimm
+void				builtin(t_minishell *mini);
 int					ft_echo(t_minishell *mini, t_token *token);
+int					ft_pwd(t_minishell *mini);
+int 				ft_env(t_minishell *mini);
+int 				ft_cd(t_minishell *mini, t_token *token);
+
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 19:54:07 by osarikay          #+#    #+#             */
-/*   Updated: 2024/07/27 15:28:02 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/06 15:23:52 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ int	general_check(t_minishell *mini)
 		if (mini->line[i] == '\"' || mini->line[i] == '\'')
 		{
 			i = jump_qoute(mini, i);
-			printf("ASK İLE HUŞU İLE\n");
+			//rintf("ASK İLE HUŞU İLE\n");
 		}
 		if (mini->line[i] == '<' && mini->line[i + 1] == '>')
 			return (general_free(mini, LINE_FREE, -8));

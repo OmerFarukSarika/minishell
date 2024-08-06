@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   analyze_code_type.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
+/*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/03 15:29:03 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/04 05:09:52 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/06 15:24:04 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ void	analyze_code_type(t_minishell *mini)
 		}
 		token = token->next;
 	}
-	printf("cmd_count     = %d\n", mini->cmd_count);
-	printf("builtin_count = %d\n", mini->builtin_count);
+	// printf("cmd_count     = %d\n", mini->cmd_count);
+	// printf("builtin_count = %d\n", mini->builtin_count);
 }
 
 //* sadece builtinse main process
