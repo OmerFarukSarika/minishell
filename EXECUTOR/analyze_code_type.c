@@ -6,14 +6,13 @@
 /*   By: osarikay <osarikay@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/03 15:29:03 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/06 15:24:04 by osarikay         ###   ########.fr       */
+/*   Updated: 2024/08/25 18:21:34 by osarikay         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+#include "../libft/libft.h"
 
-
-//*		echo1 gibi bir ifadenin builtin olarak alınmaması için dışarıdan girilen input boyutunda bakmak daha güvenli olmaktadır.
 static void	is_builtin(t_token *token)
 {
 	if (!ft_strncmp(token->str, "echo", ft_strlen(token->str))
@@ -30,10 +29,10 @@ void	analyze_code_type(t_minishell *mini)
 {
 	t_token	*token;
 
-	mini->cmd_count = 0;							//* her line içinde tekrardan 0 olarak başlatılmalıdır.
-	mini->builtin_count = 0;						//* her line içinde tekrardan 0 olarak başlatılmalıdır.
+	mini->cmd_count = 0;
+	mini->builtin_count = 0;
 	token = mini->first_cmd;
-	while(token)
+	while (token)
 	{
 		if (token->type == CMD)
 		{
@@ -45,10 +44,4 @@ void	analyze_code_type(t_minishell *mini)
 		}
 		token = token->next;
 	}
-	// printf("cmd_count     = %d\n", mini->cmd_count);
-	// printf("builtin_count = %d\n", mini->builtin_count);
 }
-
-//* sadece builtinse main process
-//* command sayısı 1 den fazla ise fork aracılığı çalışmalı.
-//*		

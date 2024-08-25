@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 22:35:03 by osarikay          #+#    #+#             */
-/*   Updated: 2024/07/29 13:00:21 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/25 14:22:59 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ t_token_type	set_token(int c, int d)
 		return (D_GREATER);
 	else if (c == '>')
 		return (O_GREATER);
-	return (SPACE_WORD);					//!	MY_SPACE yerine SPACE_WORD dedim... ---> ilerdeki bir kaos durumunda buraya bakabiliriz :)
+	return (SPACE_WORD);
 }
 
 static void	which_qoute_utils(t_minishell *mini, char qoute, bool type_flag)
@@ -84,8 +84,8 @@ void	lexer(t_minishell *mini)
 			process_pipe(mini);
 		else if (mini->line[mini->end + 1] == '\0')
 			cmd_add(mini, NO_QUOTE, WORD);
-		else if (mini->line[mini->end + 1] == '\'') //! bunları ayırdım ve NO_QUOTE durumunu değiştirdim. Hangi case için çalışırse quote durumunu değişmektedir.
-			cmd_add(mini, O_QUOTE, WORD);
+		else if (mini->line[mini->end + 1] == '\'')
+			cmd_add(mini, NO_QUOTE, WORD);
 		else if (mini->line[mini->end + 1] == '\"')
 			cmd_add(mini, D_QUOTE, WORD);
 	}

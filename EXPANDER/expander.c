@@ -6,31 +6,12 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/05 15:13:02 by agungor           #+#    #+#             */
-/*   Updated: 2024/08/01 19:46:59 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/25 21:41:58 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../libft/libft.h"
 #include "../minishell.h"
-
-static void tilde_expander(t_minishell *mini, t_token *cmd)
-{
-	char	*temp;
-	t_env	*env;
-
-	temp = cmd->str;
-	env  = mini->first_env;
-	while (env)
-	{
-		if (!ft_strncmp(env->name, "HOME", 4))
-		{
-			cmd->str = ft_strdup(env->value);
-			null_free((void *)&temp);
-			return ;
-		}
-		env =  env->next;
-	}
-}
 
 static void	dolar_array_creating(t_minishell *mini, t_token *cmd)
 {
@@ -76,6 +57,20 @@ char	*start_end_cpy(t_minishell *mini, char *cmd_str, int start, int end)
 	return (result);
 }
 
+static void	prepare_expander(t_minishell *mini, t_token *token)
+{
+	if (token)
+	{
+		dolar_array_creating(mini, token);
+		mini->dolar_index = 0;
+		mini->result = my_strdup("");
+		expander_center(mini, token);
+		token->str = my_strdup(mini->result);
+		null_free((void *)&mini->result);
+		null_free((void *)&mini->dolar_array);
+	}
+}
+
 void	expander(t_minishell *mini)
 {
 	t_token	*cmd;
@@ -83,24 +78,17 @@ void	expander(t_minishell *mini)
 	cmd = mini->first_cmd;
 	while (cmd)
 	{
-		//!special_parameters(mini);
 		mini->length = 0;
 		if (cmd->prev && cmd->prev->type != D_LESS)
 		{
 			if (cmd->status != O_QUOTE && dolar_check(cmd))
-			{
-				// expand_dollar_with_question(mini, cmd);
-				dolar_array_creating(mini, cmd);
-				mini->dolar_index = 0;
-				mini->result = ft_strdup("");
-				expander_center(mini, cmd);
-				cmd->str = ft_strdup(mini->result);
-				null_free((void *)&mini->result);
-				null_free((void *)&mini->dolar_array);
-			}
-			else if (cmd->status == NO_QUOTE && cmd->str[0] == '~' && !cmd->str[1])
+				prepare_expander(mini, cmd);
+			else if (cmd->status == NO_QUOTE && cmd->str[0] == '~'
+				&& !cmd->str[1])
 				tilde_expander(mini, cmd);
 		}
 		cmd = cmd->next;
 	}
+	if (mini->first_cmd && !mini->first_cmd->next)
+		prepare_expander(mini, mini->first_cmd);
 }

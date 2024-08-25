@@ -6,18 +6,13 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 15:32:09 by osarikay          #+#    #+#             */
-/*   Updated: 2024/08/05 19:23:31 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/25 22:34:44 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-
-void	null_free(void **alloced_name)
-{
-	if (alloced_name && *alloced_name)
-		free(*alloced_name);
-	alloced_name = NULL;
-}
+#include <stdio.h>
+#include <stdlib.h>
 
 void	cmd_free(t_minishell *mini)
 {
@@ -45,30 +40,41 @@ void	line_free(t_minishell *mini)
 	}
 }
 
-int	general_free(t_minishell *mini, t_mode free_type, int error_num)
+static void	general_free_utils(t_minishell *mini, int exit_status)
+{
+	cmd_free(mini);
+	line_free(mini);
+	if (mini->first_env)
+		env_free(mini->first_env);
+	null_free((void **)&mini);
+	exit(exit_status);
+}
+
+int	general_free(t_minishell *mini, t_mode free_type, int error_num,
+		int exit_status)
 {
 	if (mini)
 	{
 		if (free_type == LINE_FREE)
 		{
-			if (mini->first_cmd)
-				cmd_free(mini);
+			fd_cleanup(mini);
+			if (mini->path_str)
+				path_free(mini);
+			execve_cmd_str_free(mini);
 			if (mini->first_pipe)
 				pipe_free(mini);
+			if (mini->first_cmd)
+				cmd_free(mini);
 			if (mini->first_command)
 				command_free(mini);
-			/* if (mini->execve_str)
-				execve_str_free(mini); */
-			fd_cleanup(mini);
+			if (mini->env)
+				loop_free(mini->env);
 		}
 		else if (free_type == PROGRAM_FREE)
 		{
-			write(1, "PONZI\n", 7);
-			cmd_free(mini);
-			line_free(mini);
-			if (mini->first_env)
-				env_free(mini->first_env);
-			null_free((void **)&mini);
+			if ((!(mini)->line))
+				printf("exit\n");
+			general_free_utils(mini, exit_status);
 		}
 	}
 	return (ft_error(error_num));
@@ -76,10 +82,14 @@ int	general_free(t_minishell *mini, t_mode free_type, int error_num)
 
 void	loop_free(char **str)
 {
+	char	**temp;
+
+	temp = str;
 	while (str && *str)
 	{
-		free(*str);
+		null_free((void *)&(*str));
 		str++;
 	}
-	null_free((void **)str);
+	free(temp);
+	(*get_mini())->env = NULL;
 }

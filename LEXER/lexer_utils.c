@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agungor < agungor@student.42kocaeli.com    +#+  +:+       +#+        */
+/*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/14 11:29:51 by osarikay          #+#    #+#             */
-/*   Updated: 2024/07/27 01:03:52 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/24 21:40:39 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	process_space(t_minishell *mini)
 {
 	if (mini->line[mini->end] != ' ')
 	{
-		cmd_add(mini, NO_QUOTE, set_token(mini->line[mini->end], \
-		mini->line[mini->end + 1]));
+		cmd_add(mini, NO_QUOTE, set_token(mini->line[mini->end],
+				mini->line[mini->end + 1]));
 	}
 	while (mini->line[mini->end] == ' ' && mini->line[mini->end + 1] == ' ')
 		mini->end++;

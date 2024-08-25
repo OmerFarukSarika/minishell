@@ -6,7 +6,7 @@
 /*   By: agungor <agungor@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/11 17:42:50 by agungor           #+#    #+#             */
-/*   Updated: 2024/07/21 20:45:46 by agungor          ###   ########.fr       */
+/*   Updated: 2024/08/24 21:43:05 by agungor          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,5 @@
 
 int	ft_isalnum(int c)
 {
-	return (ft_isalpha(c) || ft_isdigit(c) || c == '_');	//! ayarlanmalı...
+	return (ft_isalpha(c) || ft_isdigit(c));
 }
